@@ -14,12 +14,15 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
   const taskRename = tasks.value;
 
+  const now = new Date();
+  const timeAdded = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
   const nextSpot = slots.find(function (slot) {
     return slot.textContent.trim() === "Priority Task";
   });
 
   if (nextSpot) {
-    nextSpot.textContent = taskRename;
+    nextSpot.textContent = `${taskRename} (Added at ${timeAdded})`;
     form.reset();
   }
 });
@@ -90,7 +93,8 @@ completeButton6.addEventListener("click", function () {
 const resetButton6 = document.getElementById("reset6"); 
 resetButton6.addEventListener("click", function () {
     t6.style.textDecoration = "none";
-}); 
+});
+
 
 
 
