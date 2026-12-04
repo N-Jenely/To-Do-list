@@ -14,19 +14,12 @@
   </header>
   <main>
     <section class="submission">
-      <form>
+      <form id="form">
         <label for="tasks">Put your task here</label>
         <input type="text" name="tasks" id="tasks">
         <label for="extra"></label>
         <br>
-        <textarea id="task-d" name="extra">Put the task description here</textarea>
-        <label for="lunch">What is the priority level?</label>
-        <select id="priority">
-          <option id="Low">Low</option>
-          <option id="Medium">Medium</option>
-          <option id="High">High</option>
-        </select>
-        <button> Submit </button>
+        <button class="sub"> Submit </button>
       </form>
     </section>
     <section>
@@ -38,22 +31,22 @@
         </thead>
         <tbody>
           <tr>
-            <td><a id="Low">Low</a> Priority Task</td>
+            <td id="t1">Priority Task</td> <td><button id="complete">Complete</button></td><td><button id="reset">Reset</button></td>
           </tr>
           <tr>
-            <td><a id="High">High</a> Priority Task</td>
+            <td id="t2">Priority Task</td> <td><button id="complete2">Complete</button></td><td><button id="reset2">Reset</button></td>
           </tr>
           <tr>
-            <td><a id="Low">Low</a> Priority Task</td>
+            <td id="t3">Priority Task</td> <td><button id="complete3">Complete</button></td><td><button id="reset3">Reset</button></td> 
           </tr>
           <tr>
-            <td><a id="Medium">Medium</a> Priority Task</td>
+            <td id="t4">Priority Task</td> <td><button id="complete4">Complete</button></td><td><button id="reset4">Reset</button></td>
           </tr>
           <tr>
-            <td><a id="Medium">Medium</a> Priority Task</td>
+            <td id="t5">Priority Task</td> <td><button id="complete5">Complete</button></td><td><button id="reset5">Reset</button></td>
           </tr>
           <tr>
-            <td><a id="Medium">Medium</a> Priority Task</td>
+            <td id="t6">Priority Task</td> <td><button id="complete6">Complete</button></td><td><button id="reset6">Reset</button></td>
           </tr>
         </tbody>
         <tfoot>
@@ -62,6 +55,8 @@
         </tfoot>
 
       </table>
+
+<button id="clear">Clear Table</button>
 
     </section>
 
@@ -79,5 +74,4 @@
   </footer>
   <script src="./resources/script/form.js"></script>
 </body>
-
 </html>
