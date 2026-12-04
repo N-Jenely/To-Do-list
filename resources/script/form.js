@@ -97,6 +97,25 @@ resetButton6.addEventListener("click", function () {
 
 
 
+const changeBtn = document.getElementById("change");
+const themes = ["default", "theme1", "theme2", "theme3"];
+
+let currentTheme = localStorage.getItem("theme") || "default";
+if (currentTheme !== "default") {
+  document.documentElement.setAttribute("data-theme", currentTheme);
+}
+
+changeBtn.addEventListener("click", () => {
+  const nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
+  currentTheme = themes[nextIndex];
+
+  if (currentTheme === "default") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", currentTheme);
+  }
+  localStorage.setItem("theme", currentTheme);
+});
 
 
 
