@@ -107,6 +107,32 @@ section {
   background-color: rgba(139, 176, 224, 0.2)
 }
 
+#priority-low {
+  background-color: green;
+  color: white;
+}
+
+#priority-med {
+  background-color: rgb(233, 191, 22);
+  color: white;
+}
+
+#priority-high {
+  background-color: red;
+  color: white;
+}
+
+#priority-low:hover {
+  background-color: rgb(0, 100, 0);
+}
+
+#priority-med:hover {
+  background-color: rgb(194, 159, 21);
+}
+
+#priority-high:hover {
+  background-color: rgb(139, 0, 0);
+}
 
 /* Table Code */
 
