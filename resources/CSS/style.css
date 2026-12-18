@@ -14,6 +14,15 @@
   --tdlc: rgba(0, 0, 255, 0.2);
   --btn-bgc: rgb(213, 240, 236);
   --border-c: black;
+  --priority-low: #00531a;
+  --priority-medium: #5d4300;
+  --priority-high: #b00020;
+  --priority-low-choice: #00531a;
+  --priority-low-choice-text: white;
+  --priority-medium-choice: #5d4300;
+  --priority-medium-choice-text: white;
+  --priority-high-choice: #b00020;
+  --priority-high-choice-text: white;
 }
 
 /* Theme 1 (Your --1 variables) */
@@ -23,6 +32,15 @@
   --tdlc: rgba(250, 250, 250, 0.15);
   --btn-bgc: rgb(60, 62, 72);
   --border-c: var(--1tdlc);
+  --priority-low: #72e695;
+  --priority-medium: #ffe066;
+  --priority-high: #ff9999;
+  --priority-low-choice: #72e695;
+  --priority-low-choice-text: #142319;
+  --priority-medium-choice: #ffe066;
+  --priority-medium-choice-text: #24200f;
+  --priority-high-choice: #ff9999;
+  --priority-high-choice-text: #2b1111;
 }
 
 /* Theme 2 (Your --2 variables) */
@@ -32,6 +50,15 @@
   --tdlc: rgba(0, 0, 0, 0.08);
   --btn-bgc: rgb(230, 230, 230);
   --border-c: var(--2tc);
+  --priority-low: #007a2c;
+  --priority-medium: #8a5d00;
+  --priority-high: #c00020;
+  --priority-low-choice: #007a2c;
+  --priority-low-choice-text: white;
+  --priority-medium-choice: #8a5d00;
+  --priority-medium-choice-text: white;
+  --priority-high-choice: #c00020;
+  --priority-high-choice-text: white;
 }
 
 /* Theme 3 (Your --3 variables) */
@@ -82,10 +109,6 @@ section {
 
 /* Form Code */
 
-#priority:hover {
-  background-color: rgba(139, 176, 224, 0.2);
-}
-
 #tasks {
   padding: 8px;
   display: flex;
@@ -107,31 +130,43 @@ section {
   background-color: rgba(139, 176, 224, 0.2)
 }
 
-#priority-low {
-  background-color: green;
-  color: white;
+.priority-picker {
+  display: flex;
+  gap: 8px;
+  border: 0;
+  padding: 10px 0;
 }
 
-#priority-med {
-  background-color: rgb(233, 191, 22);
-  color: white;
+.priority-option input {
+  position: absolute;
+  opacity: 0;
 }
 
-#priority-high {
-  background-color: red;
-  color: white;
+.priority-option span {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--border-c);
+  cursor: pointer;
 }
 
-#priority-low:hover {
-  background-color: rgb(0, 100, 0);
+.priority-option input:focus-visible + span {
+  outline: 2px solid var(--tc);
+  outline-offset: 2px;
 }
 
-#priority-med:hover {
-  background-color: rgb(194, 159, 21);
+.priority-option-low input:checked + span {
+  background-color: var(--priority-low-choice);
+  color: var(--priority-low-choice-text);
 }
 
-#priority-high:hover {
-  background-color: rgb(139, 0, 0);
+.priority-option-medium input:checked + span {
+  background-color: var(--priority-medium-choice);
+  color: var(--priority-medium-choice-text);
+}
+
+.priority-option-high input:checked + span {
+  background-color: var(--priority-high-choice);
+  color: var(--priority-high-choice-text);
 }
 
 /* Table Code */
@@ -151,16 +186,19 @@ td {
   margin-top: 20px;
 }
 
-#Low {
-  color: green;
+.task-priority-low {
+  color: var(--priority-low);
+  font-weight: 700;
 }
 
-#Medium {
-  color: rgb(235, 193, 26);
+.task-priority-medium {
+  color: var(--priority-medium);
+  font-weight: 700;
 }
 
-#High {
-  color: red;
+.task-priority-high {
+  color: var(--priority-high);
+  font-weight: 700;
 }
 
 /* Button Code */

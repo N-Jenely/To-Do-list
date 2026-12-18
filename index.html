@@ -16,59 +16,51 @@
     <section class="submission">
       <form id="form">
         <label for="tasks">Put your task here</label>
-        <input type="text" name="tasks" id="tasks">
-        <label for="extra"></label>
-        <br>
-        <button class="sub"> Submit </button>
+        <input type="text" name="tasks" id="tasks" required>
+        <fieldset class="priority-picker">
+          <legend>Select Priority</legend>
+          <label class="priority-option priority-option-low">
+            <input type="radio" name="priority" value="low" required>
+            <span>Low Priority</span>
+          </label>
+          <label class="priority-option priority-option-medium">
+            <input type="radio" name="priority" value="medium">
+            <span>Medium Priority</span>
+          </label>
+          <label class="priority-option priority-option-high">
+            <input type="radio" name="priority" value="high">
+            <span>High Priority</span>
+          </label>
+        </fieldset>
+        <button class="sub" type="submit">Submit</button>
       </form>
     </section>
-    <button id="priority-low">does not need to be done soon</button> <!-- this makes it so that tha ttext added into the table will be marked with a low priority style -->
-    <button id="priority-med">needs to be done kind of soon</button> <!-- this makes it so that the text added into the table will be marked with a medium priority style -->
-    <button id="priority-high">needs to be done soon</button> <!-- this makes it so that the text added into the table will be marked with a high priority style -->
     <section>
       <table>
         <thead>
           <tr>
-            <th><a id="tasks-title">Tasks for the day</a></th>
+            <th colspan="3"><a id="tasks-title">Tasks for the day</a></th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td id="t1">Priority Task</td> <td><button id="complete">Complete</button></td><td><button id="reset">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t2">Priority Task</td> <td><button id="complete2">Complete</button></td><td><button id="reset2">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t3">Priority Task</td> <td><button id="complete3">Complete</button></td><td><button id="reset3">Reset</button></td> 
-          </tr>
-          <tr>
-            <td id="t4">Priority Task</td> <td><button id="complete4">Complete</button></td><td><button id="reset4">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t5">Priority Task</td> <td><button id="complete5">Complete</button></td><td><button id="reset5">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t6">Priority Task</td> <td><button id="complete6">Complete</button></td><td><button id="reset6">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t7">Priority Task</td> <td><button id="complete7">Complete</button></td><td><button id="reset7">Reset</button></td> 
-          </tr>
-          <tr>
-            <td id="t8">Priority Task</td> <td><button id="complete8">Complete</button></td><td><button id="reset8">Reset</button></td>
-          </tr>
-          <tr>
-            <td id="t9">Priority Task</td> <td><button id="complete9">Complete</button></td><td><button id="reset9">Reset</button></td>  
-        </tr>
+          <tr><td id="t1">Priority Task</td><td><button id="complete">Complete</button></td><td><button id="reset">Reset</button></td></tr>
+          <tr><td id="t2">Priority Task</td><td><button id="complete2">Complete</button></td><td><button id="reset2">Reset</button></td></tr>
+          <tr><td id="t3">Priority Task</td><td><button id="complete3">Complete</button></td><td><button id="reset3">Reset</button></td></tr>
+          <tr><td id="t4">Priority Task</td><td><button id="complete4">Complete</button></td><td><button id="reset4">Reset</button></td></tr>
+          <tr><td id="t5">Priority Task</td><td><button id="complete5">Complete</button></td><td><button id="reset5">Reset</button></td></tr>
+          <tr><td id="t6">Priority Task</td><td><button id="complete6">Complete</button></td><td><button id="reset6">Reset</button></td></tr>
+          <tr><td id="t7">Priority Task</td><td><button id="complete7">Complete</button></td><td><button id="reset7">Reset</button></td></tr>
+          <tr><td id="t8">Priority Task</td><td><button id="complete8">Complete</button></td><td><button id="reset8">Reset</button></td></tr>
+          <tr><td id="t9">Priority Task</td><td><button id="complete9">Complete</button></td><td><button id="reset9">Reset</button></td></tr>
         </tbody>
         <tfoot>
-          <td>Total</td>
+          <td colspan="2">Total</td>
           <td>9</td>
         </tfoot>
 
       </table>
 
-<button id="clear">Clear Table</button>
+      <button id="clear">Clear Table</button>
 
     </section>
 
@@ -86,4 +78,5 @@
   </footer>
   <script src="./resources/script/form.js"></script>
 </body>
+
 </html>

@@ -15,7 +15,8 @@ const slots = [t1, t2, t3, t4, t5, t6, t7, t8, t9];
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
-  const taskRename = tasks.value;
+  const taskRename = tasks.value.trim();
+  const priority = form.querySelector('input[name="priority"]:checked').value;
 
   const now = new Date();
   const timeAdded = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -26,7 +27,9 @@ form.addEventListener("submit", function (event) {
 
   if (nextSpot) {
     nextSpot.textContent = `${taskRename} (Added at ${timeAdded})`;
-    form.reset();
+    nextSpot.classList.add(`task-priority-${priority}`);
+    tasks.value = "";
+    tasks.focus();
   }
 });
 
@@ -35,6 +38,7 @@ clearButton.addEventListener("click", function () {
   slots.forEach(function (slot) {
     slot.textContent = "Priority Task";
     slot.style.textDecoration = "none";
+    slot.classList.remove("task-priority-low", "task-priority-medium", "task-priority-high");
   });
 });
 
@@ -148,6 +152,8 @@ changeBtn.addEventListener("click", () => {
   }
   localStorage.setItem("theme", currentTheme);
 });
+
+
 
 
 
